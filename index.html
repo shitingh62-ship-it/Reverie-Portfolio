@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄诗婷 | 个人作品集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400&display=swap');
+        
+        :root {
+            --accent: #C4929A; /* 调整为更柔和的烟粉色 */
+            --bg: #fcf9f7;
+            --text: #3a3230;
+        }
+
+        body { 
+            background-color: var(--bg);
+            background-image: radial-gradient(var(--accent) 0.35px, transparent 0.35px);
+            background-size: 24px 24px;
+            font-family: 'Noto Serif SC', serif; 
+            color: var(--text); 
+        }
+        .playfair { font-family: 'Playfair Display', serif; }
+        
+        .paper-card { 
+            border: 1px solid #e5e7eb; 
+            background: #ffffff; 
+            box-shadow: 2px 2px 0px rgba(196, 146, 154, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+        
+        /* 交互：卡片悬停描边效果 */
+        .paper-card:hover { border: 1px solid var(--accent); }
+
+        .card-container { perspective: 1000px; height: 80px; }
+        .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; cursor: pointer; }
+        .card-container:hover .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid var(--accent); }
+        .card-front { background: rgba(255, 255, 255, 0.9); font-weight: bold; }
+        .card-back { transform: rotateY(180deg); background: var(--text); color: var(--bg); font-size: 10px; padding: 5px; text-align: center; }
+
+        .exp-card { transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); border: 1px solid #f3f4f6; }
+        .exp-card:hover { transform: translateY(-8px); box-shadow: 12px 12px 0px rgba(196, 146, 154, 0.15); border-color: var(--accent); background: #fffefe; }
+
+        .portfolio-card { transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.15); cursor: pointer; }
+        .portfolio-card:hover { transform: translateY(-12px) rotate(0.5deg); box-shadow: 16px 16px 0px rgba(196, 146, 154, 0.2); border-color: var(--text); }
+    </style>
+</head>
+<body class="antialiased text-[#3a3230] overflow-x-hidden">
+    
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-[-1] overflow-hidden">
+        <div class="absolute top-[10%] left-[5%] w-32 h-32 rounded-full border border-[#C4929A]/10"></div>
+        <div class="absolute bottom-[20%] right-[10%] w-64 h-64 rounded-full border border-[#C4929A]/5"></div>
+    </div>
+
+    <header class="min-h-[85vh] flex flex-col justify-center items-center text-center px-6 pt-24">
+        <h1 class="playfair text-7xl md:text-9xl font-black italic tracking-tighter mb-8 relative select-none">
+            <span class="absolute -top-12 -left-12 text-[#C4929A]/30 text-8xl rotate-[-15deg] transform italic">"</span>
+            About Me
+            <span class="absolute -bottom-12 -right-12 text-[#C4929A]/30 text-8xl rotate-[15deg] transform italic">"</span>
+        </h1>
+        
+        <div class="mb-14 select-none opacity-50">
+            <p class="text-[10px] tracking-[0.2em] font-bold">黄诗婷 · Huang Shiting</p>
+        </div>
+
+        <nav class="grid grid-cols-2 gap-4 max-w-sm w-full font-bold">
+            <a href="#p" class="border border-[#3a3230] p-4 hover:bg-[#3a3230] hover:text-white transition-all flex flex-col items-center group">
+                <span class="text-xs">性格特质</span><span class="text-[9px] opacity-60 group-hover:opacity-100 italic">Personality</span>
+            </a>
+            <a href="#e" class="border border-[#3a3230] p-4 hover:bg-[#3a3230] hover:text-white transition-all flex flex-col items-center group">
+                <span class="text-xs">工作经历</span><span class="text-[9px] opacity-60 group-hover:opacity-100 italic">Experience</span>
+            </a>
+            <a href="#s" class="border border-[#3a3230] p-4 hover:bg-[#3a3230] hover:text-white transition-all flex flex-col items-center group">
+                <span class="text-xs">核心技能</span><span class="text-[9px] opacity-60 group-hover:opacity-100 italic">Core Skills</span>
+            </a>
+            <a href="#w" class="border border-[#3a3230] p-4 hover:bg-[#3a3230] hover:text-white transition-all flex flex-col items-center group">
+                <span class="text-xs">作品展示</span><span class="text-[9px] opacity-60 group-hover:opacity-100 italic">Portfolio</span>
+            </a>
+        </nav>
+    </header>
+
+    <section id="p" class="py-40 px-6 max-w-5xl mx-auto">
+        <div class="mb-24 text-center relative inline-block w-full">
+            <h2 class="playfair text-6xl italic font-black">Personality</h2>
+            <p class="text-[12px] tracking-[0.5em] uppercase opacity-60 mt-2 font-bold">性格特质</p>
+            <!-- 蝴蝶结装饰 -->
+            <svg class="absolute top-0 right-1/3 w-8 h-8 text-[#C4929A] opacity-40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 12C12 12 15 8 18 8C20 8 20 10 18 12C16 12 12 12 12 12M12 12C12 12 9 8 6 8C4 8 4 10 6 12C8 12 12 12 12 12M12 12C12 12 15 16 18 16C20 16 20 14 18 12C16 12 12 12 12 12M12 12C12 12 9 16 6 16C4 16 4 14 6 12C8 12 12 12 12 12" /></svg>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="paper-card p-8 text-center bg-white rotate-[-2deg] hover:rotate-0 hover:scale-[1.03]"><h3 class="playfair text-lg mb-3 font-bold">Intp | 逻辑驱动</h3><p class="text-[12px] opacity-80">逻辑驱动的创意产出者，兼具策略规划与落地执行的全能生产力。</p></div>
+            <div class="paper-card p-8 text-center bg-[#C4929A]/10 rotate-[3deg] hover:rotate-0 hover:scale-[1.03]"><h3 class="playfair text-lg mb-3 font-bold">Addict | 互联网观察者</h3><p class="text-[12px] opacity-80">国内外互联网重度关注者，不仅是旁观者更是参与者。</p></div>
+            <div class="paper-card p-8 text-center bg-white rotate-[-1deg] hover:rotate-0 hover:scale-[1.03]"><h3 class="playfair text-lg mb-3 font-bold">Hidden Ace | 隐藏实力派</h3><p class="text-[12px] opacity-80">拥有极强的自驱力与危机处理意识，提供打破僵局的解决方案。</p></div>
+            <div class="paper-card p-8 text-center bg-[#C4929A]/10 rotate-[1.5deg] hover:rotate-0 hover:scale-[1.03]"><h3 class="playfair text-lg mb-3 font-bold">Lead | 视频组长</h3><p class="text-[12px] opacity-80">资深组长统筹经验，擅长跨部门沟通，保障项目高质量落地。</p></div>
+            <div class="paper-card p-8 text-center bg-white rotate-[-2.5deg] hover:rotate-0 hover:scale-[1.03]"><h3 class="playfair text-lg mb-3 font-bold">Aesthetics | 审美表达</h3><p class="text-[12px] opacity-80">科班出身，对审美有独特看法，且保持敏锐洞察，积极学习迭代。</p></div>
+            <div class="paper-card p-8 text-center bg-[#C4929A]/10 rotate-[2deg] hover:rotate-0 hover:scale-[1.03]"><h3 class="playfair text-lg mb-3 font-bold">Efficient | 高效主义</h3><p class="text-[12px] opacity-80">结果导向，极致高效主义，擅长利用 AI 工作流将繁琐流程极简化。</p></div>
+        </div>
+    </section>
+
+    <section id="e" class="py-40 px-6 max-w-4xl mx-auto">
+        <div class="mb-24 text-center">
+            <h2 class="playfair text-6xl italic font-black">Experience</h2>
+            <p class="text-[12px] tracking-[0.5em] uppercase opacity-60 mt-2 font-bold">工作经历</p>
+        </div>
+        <div class="space-y-12">
+            <div class="paper-card exp-card p-10 border-l-8 border-[#C4929A]">
+                <div class="mb-6">
+                    <!-- 调整标题风格与主体风格一致 -->
+                    <h3 class="playfair text-3xl font-bold text-[#3a3230]">厦门安北工贸 <span class="text-xl font-normal opacity-60 italic">| 视频组长</span></h3>
+                    <div class="w-16 h-1 bg-[#C4929A] mt-4"></div>
+                </div>
+                <div class="space-y-4 text-[14px] opacity-90 leading-relaxed italic">
+                    <p class="p-3 hover:bg-[#C4929A]/5 transition-colors duration-300"><strong>• 全流程项目把控</strong>：作为视频组长，主导 5-6 个海外品牌的全流程视频规划。</p>
+                    <p class="p-3 hover:bg-[#C4929A]/5 transition-colors duration-300"><strong>• 团队协作与管理</strong>：负责项目任务拆解与组内成员分配，积极带教新人，提供专业辅导。</p>
+                    <p class="p-3 hover:bg-[#C4929A]/5 transition-colors duration-300"><strong>• 项目进度掌控</strong>：具备严谨的项目管理能力，实时监控生产进度，协调资源解决拍摄与后期阻塞。</p>
+                    <p class="p-3 hover:bg-[#C4929A]/5 transition-colors duration-300"><strong>• 核心业务领域</strong>：深耕工艺视频、品牌宣传视频、海外社媒矩阵视频及产品下单流程视频制作。</p>
+                    <p class="p-3 hover:bg-[#C4929A]/5 transition-colors duration-300"><strong>• 技术赋能成果</strong>：利用 AI 工作流重构生产线，提升成片效率，YouTube 单条视频突破 20W+ 播放量。</p>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="paper-card exp-card p-8">
+                    <h3 class="playfair text-lg font-bold">厦门熊一传媒</h3>
+                    <p class="text-[12px] mt-2 opacity-70 leading-relaxed">国内带货电商上百万粉丝账号，核心内容策划与剪辑。</p>
+                </div>
+                <div class="paper-card exp-card p-8">
+                    <h3 class="playfair text-lg font-bold">少年有影</h3>
+                    <p class="text-[12px] mt-2 opacity-70 leading-relaxed">负责安踏 (Anta) 品牌外包制作，拥有高规格商业化产出标准。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="s" class="py-40 px-6 max-w-5xl mx-auto">
+        <div class="mb-24 text-center">
+            <h2 class="playfair text-6xl italic font-black">Skills</h2>
+            <p class="text-[12px] tracking-[0.5em] uppercase opacity-60 mt-2 font-bold">核心技能</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+            <div class="card-container"><div class="card-inner"><div class="card-front">PR</div><div class="card-back">Premiere Pro<br>专业剪辑</div></div></div>
+            <div class="card-container"><div class="card-inner"><div class="card-front">AE</div><div class="card-back">After Effects<br>视觉动效</div></div></div>
+            <div class="card-container"><div class="card-inner"><div class="card-front">PS</div><div class="card-back">Photoshop<br>平面设计</div></div></div>
+            <div class="card-container"><div class="card-inner"><div class="card-front">达芬奇</div><div class="card-back">DaVinci<br>调色专家</div></div></div>
+            <div class="card-container"><div class="card-inner"><div class="card-front">Final Cut</div><div class="card-back">Final Cut Pro<br>高效流</div></div></div>
+            <div class="card-container"><div class="card-inner"><div class="card-front">AI 流</div><div class="card-back">即梦/可灵/Sora<br>创意生成</div></div></div>
+        </div>
+    </section>
+
+    <section id="w" class="py-40 px-6 max-w-5xl mx-auto">
+        <div class="mb-24 text-center">
+            <h2 class="playfair text-6xl italic font-black">Portfolio</h2>
+            <p class="text-[12px] tracking-[0.5em] uppercase opacity-60 mt-2 font-bold">作品展示</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div onclick="showModal('Matrix - 海外社媒矩阵', 'https://pan.baidu.com/s/1JGY40hDzhE7vnkZzqyvh_A', 'G619')" class="portfolio-card paper-card p-10"><h2 class="playfair text-3xl font-bold italic mb-4">Matrix</h2><p class="text-sm opacity-60">点击查看矩阵运营案例</p></div>
+            <div onclick="showModal('YouTube 频道运营', 'https://youtube.com/@channel', 'N/A')" class="portfolio-card paper-card p-10"><h2 class="playfair text-3xl font-bold italic mb-4">YouTube</h2><p class="text-sm opacity-60">点击查看高播放案例</p></div>
+            <div onclick="showModal('Academic - 在校实拍', 'https://pan.baidu.com/s/1-C21Vau7ojF4NfqMCuT4uQ', 'm2x6')" class="portfolio-card paper-card p-10"><h2 class="playfair text-3xl font-bold italic mb-4">Academic</h2><p class="text-sm opacity-60">点击查看实拍作品集</p></div>
+            <div onclick="showModal('Hobby - 摄影随记', 'https://pan.baidu.com/s/1H0HUdC6L3L6obK8aIynjEg', '2F6k')" class="portfolio-card paper-card p-10"><h2 class="playfair text-3xl font-bold italic mb-4">Hobby</h2><p class="text-sm opacity-60">点击查看个人摄影</p></div>
+        </div>
+    </section>
+
+    <footer class="text-center py-24 bg-white border-t border-[#C4929A]/20">
+        <div id="wechat-btn" class="inline-block cursor-pointer px-12 py-6 border-2 border-[#3a3230] transition-all duration-300 hover:bg-[#C4929A] hover:text-white hover:border-[#C4929A] group" 
+           onclick="copyToClipboard('CatRabbitAler_02', 'wechat-text', '已复制 WeChat ID')">
+            <p id="wechat-text" class="font-bold text-sm tracking-widest transition-all">WeChat: CatRabbitAler_02</p>
+        </div>
+    </footer>
+
+    <div id="modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-6 backdrop-blur-sm" onclick="this.style.display='none'">
+        <div class="bg-white p-12 border-2 border-[#3a3230] max-w-sm w-full text-center relative shadow-[10px_10px_0px_rgba(196,146,154,0.5)]" onclick="event.stopPropagation()">
+            <button class="absolute top-4 right-6 text-2xl opacity-30 hover:opacity-100" onclick="document.getElementById('modal').style.display='none'">×</button>
+            <h3 id="m-name" class="playfair text-xl font-bold mb-4"></h3>
+            <p id="m-link" class="text-[10px] break-all mb-4 opacity-70 bg-[#C4929A]/10 p-2"></p>
+            <p id="m-code" class="text-sm font-bold text-[#C4929A] mb-8 tracking-widest"></p>
+            <button id="copy-btn" class="px-8 py-4 bg-[#3a3230] text-white w-full tracking-widest text-[10px] font-bold hover:bg-[#C4929A] transition" onclick="copyModalContent()">复制信息</button>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(text, elementId, feedbackText) {
+            const el = document.getElementById(elementId);
+            const originalText = el.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                if(elementId) {
+                    el.innerText = feedbackText;
+                    setTimeout(() => { el.innerText = originalText; }, 2000);
+                }
+            }).catch(() => {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                if(elementId) {
+                    el.innerText = feedbackText;
+                    setTimeout(() => { el.innerText = originalText; }, 2000);
+                }
+            });
+        }
+
+        function showModal(n, l, c) {
+            document.getElementById('m-name').innerText = n;
+            document.getElementById('m-link').innerText = l;
+            document.getElementById('m-code').innerText = c !== 'N/A' ? "提取码: " + c : "无需提取码";
+            const btn = document.getElementById('copy-btn');
+            btn.innerText = "复制信息";
+            btn.style.backgroundColor = '#3a3230';
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function copyModalContent() {
+            const link = document.getElementById('m-link').innerText;
+            const codeEl = document.getElementById('m-code').innerText;
+            const codeClean = codeEl.includes("提取码: ") ? codeEl.replace("提取码: ", "") : "";
+            const textToCopy = link + (codeClean !== "无需提取码" && codeClean ? "\n提取码: " + codeClean : "");
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const btn = document.getElementById('copy-btn');
+                btn.innerText = "已复制成功！";
+                btn.style.backgroundColor = '#C4929A';
+            });
+        }
+    </script>
+</body>
+</html>
